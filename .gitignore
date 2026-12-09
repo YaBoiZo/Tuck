@@ -1,0 +1,5 @@
+build/
+thaw-prefs-backup.plist
+.DS_Store
+icon/make-icon
+proof/
