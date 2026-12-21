@@ -19,7 +19,7 @@ Repo: https://github.com/YaBoiZo/Tuck
 | Panel | Real recording: click the arrow, flip Telegram and Grok on, then off | "Click the little arrow, and every app gets one switch. On, it shows. Off, it's gone." |
 | Peek | Real recording: ⌃⌥Space brings everything back, press again and it's hidden | "Control, Option, Space shows everything. Hit it again, and it's tucked away." |
 | Specs | New apps? Hidden. / Native Swift. / Free. | "New apps stay hidden, it's native Swift, and it's free." |
-| CTA | Want a clean menu bar? Comment **TUCK** … and I'll send you the repo. | "Want a clean menu bar? Comment, tuck, and I'll send you the repo." |
+| CTA | Want a clean menu bar? Comment **TUCK** … and I'll send you the repo. | "Comment, tuck, and I'll send you the repo." |
 
 ## Post caption
 

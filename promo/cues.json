@@ -67,7 +67,7 @@
   ]
  ],
  "hold_end": 3.5,
- "exaggeration": 0.6,
+ "exaggeration": 0.45,
  "cfg": 0.45,
  "lines": [
   [
@@ -79,7 +79,7 @@
    2.25,
    "Honestly? Here's what it really looks like.",
    {
-    "gap": 0.3
+    "gap": 0.25
    }
   ],
   [
@@ -93,7 +93,7 @@
    7.1,
    "So I built an app that hides all of it.",
    {
-    "gap": 0.4
+    "gap": 0.8
    }
   ],
   [
@@ -107,56 +107,56 @@
    10.7,
    "Open it, and boom, it's all gone.",
    {
-    "gap": 0.4
+    "gap": 0.55
    }
   ],
   [
    14.3,
    "Only what I use comes back.",
    {
-    "gap": 0.3
+    "gap": 1.6
    }
   ],
   [
    16.9,
    "The gauges and rings are Rev Gauge and AI Usage, and they're on my profile too.",
    {
-    "gap": 0.4
+    "gap": 1.3
    }
   ],
   [
    21.2,
    "Click the little arrow, and every app gets one switch.",
    {
-    "gap": 0.4
+    "gap": 0.3
    }
   ],
   [
    25.4,
    "On, it shows. Off, it's gone.",
    {
-    "gap": 0.25
+    "gap": 1.5
    }
   ],
   [
    29.7,
    "Control, Option, Space shows everything.",
    {
-    "gap": 0.4
+    "gap": 1.6
    }
   ],
   [
    32.4,
    "Hit it again, and it's tucked away.",
    {
-    "gap": 0.2
+    "gap": 0.4
    }
   ],
   [
    33.75,
    "New apps stay hidden,",
    {
-    "gap": 0.4
+    "gap": 0.3
    }
   ],
   [
@@ -174,17 +174,10 @@
    }
   ],
   [
-   37.5,
-   "Want a clean menu bar?",
-   {
-    "gap": 0.45
-   }
-  ],
-  [
-   38.8,
+   38.6,
    "Comment, tuck, and I'll send you the repo.",
    {
-    "gap": 0.1
+    "gap": 0.7
    }
   ]
  ],
@@ -359,5 +352,6 @@
    "pop",
    1
   ]
- ]
+ ],
+ "takes": 4
 }

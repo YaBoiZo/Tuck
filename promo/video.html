@@ -80,7 +80,7 @@ function show(el, o, ty = 0, sc = 1, extra = '') {
 function rise(t, a, d = .5, dist = 40) { const p = outCubic(seg(t, a, a + d)); return [p, (1 - p) * dist]; }
 
 /* ---------- real screen recordings (frame sequences, 30 fps) ---------- */
-const CLIPS = { messy: 147, tuckon: 280, panel: 356, peek: 238, clean: 199, peek2: 241 };
+const CLIPS = { messy: 147, tuckon: 280, panel: 356, peek: 238, clean: 270, peek2: 242 };
 const cache = new Map();
 function frame(clip, sec) {
   const n = clamp(Math.round(sec * 30) + 1, 1, CLIPS[clip]);
@@ -95,14 +95,15 @@ function frame(clip, sec) {
 
 const ctx = $('cv').getContext('2d');
 // bar strip: 1700x80 px of the real menu bar. k = scale, fx = strip x placed at screen x 540, cy = screen y of strip centre
-function drawStrip(im, k, fx, cy, alpha = 1, shake = 0) {
+function drawStrip(im, k, fx, cy, alpha = 1, shake = 0, L = 0) {
+  const R = 1650; // cut the purple screen-recording dot by the clock
   if (!im || alpha <= 0) return;
   ctx.save(); ctx.globalAlpha = alpha;
   const w = 1700 * k, h = 80 * k, x = 540 - fx * k + shake, y = cy - h / 2;
   // soft card so the black bar reads on black
   ctx.shadowColor = 'rgba(120,140,255,.18)'; ctx.shadowBlur = 60;
   ctx.fillStyle = '#000'; ctx.fillRect(x - 40, y - 6, w + 80, h + 12); ctx.shadowBlur = 0;
-  ctx.drawImage(im, x, y, w, h);
+  ctx.drawImage(im, L, 0, R - L, 80, x + L * k, y, (R - L) * k, h);
   const g = ctx.createLinearGradient(x, 0, x + w, 0); // fade the left edge
   ctx.globalAlpha = alpha; ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(0, y + h + 4); ctx.lineTo(1080, y + h + 4); ctx.stroke();
@@ -164,7 +165,7 @@ window.render = async function (tv) {
   { const p = outBack(seg(t, 1.1, 1.55)); show($('b2'), seg(t, 1.1, 1.25) * hookOut, (1 - p) * 50, .92 + .08 * p, 'rotate(2deg)'); }
   if (t < 2.2) {
     const im = await frame('clean', .4 + t);
-    drawStrip(im, .88, 1090, 1020 - 40 * seg(t, 0, 2.2), seg(t, 0, .25));
+    drawStrip(im, .88, 1070, 1020 - 40 * seg(t, 0, 2.2), seg(t, 0, .25), 0, 450);
   }
   if (t >= 2.2 && t < 7.15) {
     const im = await frame('messy', (t - 2.2) * .9 + .2);
@@ -195,17 +196,17 @@ window.render = async function (tv) {
     // until the apps come back: the real Tuck-launch recording; after: the real current clean bar
     const im = ct < 5.1 ? await frame('tuckon', ct) : await frame('clean', 2.6 + (ct - 5.1));
     const z = inOut(seg(t, 14.0, 15.4));
-    drawStrip(im, lerp(.74, .88, z), lerp(980, 1090, z), 1000, seg(t, 10.5, 10.75));
+    drawStrip(im, lerp(.74, .88, z), lerp(980, 1070, z), 1000, seg(t, 10.5, 10.75), 0, ct < 5.1 ? 0 : 450);
   }
 
   /* 4. Profile callout on the clean bar (16.2 - 21.0) */
   if (t >= 16.1 && t < 21.1) {
     const im = await frame('clean', 1.6 + (t - 16.1) * .95);
     const z1 = inOut(seg(t, 16.2, 17.0)), z2 = inOut(seg(t, 18.4, 19.2)), zb = inOut(seg(t, 20.3, 21.0));
-    let k = lerp(.88, 1.6, z1), fx = lerp(1090, 740, z1);
+    let k = lerp(.88, 1.6, z1), fx = lerp(1070, 740, z1);
     fx = lerp(fx, 1180, z2);
-    k = lerp(k, .88, zb); fx = lerp(fx, 1090, zb);
-    drawStrip(im, k, fx, 1000, 1 - seg(t, 20.8, 21.1));
+    k = lerp(k, .88, zb); fx = lerp(fx, 1070, zb);
+    drawStrip(im, k, fx, 1000, 1 - seg(t, 20.8, 21.1), 0, 450);
     const tx = sx => 540 + (sx - fx) * k;
     { const o = win(t, 16.9, 18.5, .2); const p = outBack(seg(t, 16.9, 17.25));
       const el = $('tg1'); el.style.left = (tx(740) - 105) + 'px'; el.style.top = (1000 - 80 * k / 2 - 120) + 'px';
@@ -231,7 +232,7 @@ window.render = async function (tv) {
     // real peek recording while everything shows; the re-hide lands on the current clean layout
     const im = ct < 4.98 ? await frame('peek', ct) : await frame('peek2', ct + .05);
     const zp = inOut(seg(t, 32.4, 33.2));
-    drawStrip(im, lerp(.74, .88, zp), lerp(980, 1090, zp), 1000, seg(t, 29.4, 29.65) * (1 - seg(t, 33.4, 33.7)));
+    drawStrip(im, lerp(.74, .88, zp), lerp(980, 1070, zp), 1000, seg(t, 29.4, 29.65) * (1 - seg(t, 33.4, 33.7)), 0, ct < 4.98 ? 0 : 450);
   }
 
   /* 7. Specs (33.6 - 37.2) */
