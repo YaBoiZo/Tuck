@@ -1,0 +1,266 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; background: #000; overflow: hidden; }
+  body { font-family: -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .t { position: absolute; left: 60px; width: 960px; text-align: center; letter-spacing: -0.02em; text-wrap: balance; }
+  .xl { font-size: 112px; font-weight: 700; line-height: 1.02; }
+  .l  { font-size: 80px; font-weight: 700; line-height: 1.07; }
+  .m  { font-size: 56px; font-weight: 600; line-height: 1.15; }
+  .s  { font-size: 42px; font-weight: 500; color: rgba(255,255,255,.62); letter-spacing: -0.01em; line-height: 1.25; }
+  .cap { position: absolute; left: 60px; width: 960px; text-align: center; text-wrap: balance; }
+  .pill { display: inline-block; padding: 18px 60px; border-radius: 999px; background: #fff; color: #000; }
+  .bubble { position: absolute; left: 140px; width: 800px; padding: 34px 40px; border-radius: 40px; background: #1c1c1e;
+            border: 1px solid rgba(255,255,255,.08); box-shadow: 0 40px 120px rgba(0,0,0,.6); }
+  .bubble .who { font-size: 30px; color: rgba(255,255,255,.45); font-weight: 600; margin-bottom: 10px; }
+  .bubble .txt { font-size: 46px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+  .tag { position: absolute; padding: 14px 30px; border-radius: 999px; background: #fff; color: #000; font-size: 40px; font-weight: 700;
+         white-space: nowrap; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .count { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 260px; font-weight: 800; letter-spacing: -0.04em;
+           color: #ff453a; }
+</style>
+</head>
+<body>
+<canvas id="cv" class="layer" width="1080" height="1920"></canvas>
+
+<!-- hook -->
+<div id="h1" class="t l" style="top:330px">How is your menu bar<br>this clean?</div>
+<div id="b1" class="bubble" style="top:640px"><div class="who">literally every comment</div><div class="txt">bro what app is that 😭</div></div>
+<div id="b2" class="bubble" style="top:1240px; left:200px; width:720px"><div class="who">also every comment</div><div class="txt">how do you hide the icons??</div></div>
+<div id="h2" class="t l" style="top:560px">Honestly?<br>This is what it really looks like.</div>
+<div id="cnt" class="count" style="top:420px">14</div>
+
+<!-- reveal -->
+<div id="r1" class="t l" style="top:820px">So I built an app<br>that hides all of it.</div>
+<div id="glow" style="position:absolute; left:290px; top:470px; width:500px; height:500px; border-radius:50%;
+     background: radial-gradient(circle, rgba(140,160,255,.30), rgba(255,255,255,.08) 45%, transparent 70%); filter: blur(30px)"></div>
+<img id="icon" src="assets/icon.png" style="position:absolute; left:290px; top:470px; width:500px; height:500px">
+<div id="r2" class="t xl" style="top:1040px">Tuck</div>
+<div id="r3" class="t s" style="top:1175px">Hide everything in your menu bar<br>except what you actually use.</div>
+
+<!-- profile tags -->
+<div id="tg1" class="tag">RevGauge</div>
+<div id="tg2" class="tag">AI Usage</div>
+<div id="prof" class="t m" style="top:1180px">Both have their own videos<br>on my profile 👀</div>
+
+<!-- specs -->
+<div id="p1" class="t xl" style="top:620px">New apps?<br>Hidden.</div>
+<div id="p2" class="t xl" style="top:900px">Native Swift.</div>
+<div id="p3" class="t xl" style="top:1060px">Free.</div>
+
+<!-- outro -->
+<img id="oicon" src="assets/icon.png" style="position:absolute; left:420px; top:430px; width:240px; height:240px">
+<div id="o1" class="t l" style="top:760px; color:rgba(255,255,255,.6)">Want a clean menu bar?</div>
+<div id="o2" class="t xl" style="top:900px">Comment</div>
+<div id="o3" class="t" style="top:1040px"><span class="pill xl">TUCK</span></div>
+<div id="o4" class="t m" style="top:1250px">and I'll send you the repo.</div>
+<div id="o5" class="t s" style="top:1600px; font-size:34px">Tuck · free and open source on GitHub</div>
+
+<div id="cap1" class="cap l"></div>
+<div id="cap2" class="cap s"></div>
+
+<script src="tmap.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const inOut = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+const outBack = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3*Math.pow(x-1,3) + c1*Math.pow(x-1,2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+const win = (t, a, b, f = .25) => Math.min(seg(t, a, a + f), 1 - seg(t, b - f, b));
+function show(el, o, ty = 0, sc = 1, extra = '') {
+  el.style.opacity = o; el.style.transform = `translateY(${ty}px) scale(${sc}) ${extra}`;
+  el.style.visibility = o <= 0.001 ? 'hidden' : 'visible';
+}
+function rise(t, a, d = .5, dist = 40) { const p = outCubic(seg(t, a, a + d)); return [p, (1 - p) * dist]; }
+
+/* ---------- real screen recordings (frame sequences, 30 fps) ---------- */
+const CLIPS = { messy: 147, tuckon: 280, panel: 356, peek: 238, clean: 199, peek2: 241 };
+const cache = new Map();
+function frame(clip, sec) {
+  const n = clamp(Math.round(sec * 30) + 1, 1, CLIPS[clip]);
+  const src = `assets/f/${clip}/${String(n).padStart(4, '0')}.jpg`;
+  if (!cache.has(src)) {
+    const im = new Image(); im.src = src;
+    cache.set(src, im.decode().then(() => im).catch(() => im));
+    if (cache.size > 40) cache.delete(cache.keys().next().value);
+  }
+  return cache.get(src);
+}
+
+const ctx = $('cv').getContext('2d');
+// bar strip: 1700x80 px of the real menu bar. k = scale, fx = strip x placed at screen x 540, cy = screen y of strip centre
+function drawStrip(im, k, fx, cy, alpha = 1, shake = 0) {
+  if (!im || alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha = alpha;
+  const w = 1700 * k, h = 80 * k, x = 540 - fx * k + shake, y = cy - h / 2;
+  // soft card so the black bar reads on black
+  ctx.shadowColor = 'rgba(120,140,255,.18)'; ctx.shadowBlur = 60;
+  ctx.fillStyle = '#000'; ctx.fillRect(x - 40, y - 6, w + 80, h + 12); ctx.shadowBlur = 0;
+  ctx.drawImage(im, x, y, w, h);
+  const g = ctx.createLinearGradient(x, 0, x + w, 0); // fade the left edge
+  ctx.globalAlpha = alpha; ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, y + h + 4); ctx.lineTo(1080, y + h + 4); ctx.stroke();
+  ctx.restore();
+}
+// panel clip: 700x1110 px crop; draw only the menu bar row and the panel (wallpaper masked out)
+function drawPanel(im, k, top, alpha, pop) {
+  if (!im || alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha = alpha;
+  const x0 = 540 - 350 * k;
+  ctx.drawImage(im, 0, 0, 600, 72, x0, top, 600 * k, 72 * k);
+  if (pop <= 0) { ctx.restore(); return; }
+  ctx.globalAlpha = alpha * Math.min(1, pop * 1.6);
+  const ps = .94 + .06 * outBack(pop), cx = x0 + 346 * k, cy = top + 76 * k;
+  ctx.translate(cx, cy); ctx.scale(ps, ps); ctx.translate(-cx, -cy);
+  ctx.beginPath(); ctx.roundRect(x0 + 47 * k, top + 76 * k, 599 * k, 1026 * k, 26 * k); ctx.clip();
+  ctx.drawImage(im, 0, 0, 700, 1110, x0, top, 700 * k, 1110 * k);
+  ctx.restore();
+  if (pop > 0) {
+    ctx.save(); ctx.globalAlpha = alpha * .9 * Math.min(1, pop * 1.6); ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 2;
+    const ps = .94 + .06 * outBack(pop), cx = x0 + 346 * k, cy = top + 76 * k;
+    ctx.translate(cx, cy); ctx.scale(ps, ps); ctx.translate(-cx, -cy);
+    ctx.beginPath(); ctx.roundRect(x0 + 47 * k, top + 76 * k, 599 * k, 1026 * k, 26 * k); ctx.stroke(); ctx.restore();
+  }
+}
+
+/* ---------- captions ---------- */
+function caption(t, list) {
+  let big = '', small = '', o = 0, ty = 0, y = 1500;
+  for (const c of list) {
+    const v = win(t, c[0], c[1], .3);
+    if (v > 0) { big = c[2]; small = c[3] || ''; o = v; ty = (1 - outCubic(seg(t, c[0], c[0] + .45))) * 34; y = c[4] || 1500; }
+  }
+  const c1 = $('cap1'), c2 = $('cap2');
+  c1.textContent = big; c2.textContent = small;
+  c1.style.top = y + 'px'; c2.style.top = (y + c1.offsetHeight + 18) + 'px';
+  show(c1, o, ty); show(c2, o * .95, ty * 1.3);
+}
+
+/* ---------- timeline ---------- */
+window.TMAP = window.TMAP || null;
+if (!window.TMAP) window.DURATION = 43;
+function mapT(t) {
+  const m = window.TMAP; if (!m) return t;
+  if (t <= m[0][0]) return m[0][1] + (t - m[0][0]);
+  for (let i = 1; i < m.length; i++) if (t <= m[i][0]) {
+    const [a0, b0] = m[i-1], [a1, b1] = m[i]; return b0 + (t - a0) * (b1 - b0) / (a1 - a0); }
+  const [a, b] = m[m.length - 1]; return b + (t - a);
+}
+
+window.render = async function (tv) {
+  const t = mapT(tv);
+  ctx.clearRect(0, 0, 1080, 1920);
+
+  /* 1. Hook: clean bar + comments (0 - 2.2), then the real mess slams in (2.2 - 7.0) */
+  const hookOut = 1 - seg(t, 2.05, 2.2);
+  { const [p, d] = rise(t, .1); show($('h1'), p * hookOut, d); }
+  { const p = outBack(seg(t, .55, 1.0)); show($('b1'), seg(t, .55, .7) * hookOut, (1 - p) * 50, .92 + .08 * p, 'rotate(-2deg)'); }
+  { const p = outBack(seg(t, 1.1, 1.55)); show($('b2'), seg(t, 1.1, 1.25) * hookOut, (1 - p) * 50, .92 + .08 * p, 'rotate(2deg)'); }
+  if (t < 2.2) {
+    const im = await frame('clean', .4 + t);
+    drawStrip(im, .88, 1090, 1020 - 40 * seg(t, 0, 2.2), seg(t, 0, .25));
+  }
+  if (t >= 2.2 && t < 7.15) {
+    const im = await frame('messy', (t - 2.2) * .9 + .2);
+    const slam = outBack(seg(t, 2.2, 2.5));
+    const shake = t < 2.9 ? Math.sin((t - 2.2) * 70) * 18 * (1 - seg(t, 2.2, 2.9)) : 0;
+    // camera: full strip, then slow pan across the clutter at 1.6x, then pull back
+    const z = inOut(seg(t, 3.6, 4.4)), zb = inOut(seg(t, 6.0, 6.8));
+    let k = lerp(.74 * (1.25 - .25 * slam), 1.7, z); k = lerp(k, .74, zb);
+    let fx = lerp(980, lerp(560, 1400, inOut(seg(t, 4.2, 6.0))), z); fx = lerp(fx, 980, zb);
+    drawStrip(im, k, fx, 1020, 1 - seg(t, 6.95, 7.15), shake);
+  }
+  { const o = win(t, 2.25, 3.65, .15); const p = outBack(seg(t, 2.25, 2.55)); show($('h2'), o, 0, 1.15 - .15 * p); }
+  { const o = win(t, 3.8, 6.9, .2); const p = outBack(seg(t, 3.8, 4.15));
+    const n = Math.round(lerp(1, 14, outCubic(seg(t, 3.8, 4.9))));
+    $('cnt').textContent = n; show($('cnt'), o, 0, .6 + .4 * p); }
+
+  /* 2. Reveal (7.0 - 10.6) */
+  { const o = win(t, 7.1, 8.5, .25); const [p, d] = rise(t, 7.1, .45); show($('r1'), Math.min(o, p), d, 1 + seg(t, 7.1, 8.5) * .04); }
+  { const p = outBack(seg(t, 8.5, 9.15)); const o = seg(t, 8.5, 8.75) * (1 - seg(t, 10.3, 10.6));
+    show($('icon'), o, (1 - p) * 30 - 60 * seg(t, 10.3, 10.6), .55 + .45 * p);
+    show($('glow'), o * (.75 + .25 * Math.sin(t * 3)), 0, 1 + .1 * Math.sin(t * 2)); }
+  { const [p, d] = rise(t, 8.9, .5); show($('r2'), p * (1 - seg(t, 10.3, 10.6)), d); }
+  { const [p, d] = rise(t, 9.25, .5); show($('r3'), p * (1 - seg(t, 10.3, 10.6)), d); }
+
+  /* 3. Tuck on: real recording, clutter vanishes, the two apps come back (10.6 - 16.2) */
+  if (t >= 10.5 && t < 16.4) {
+    const ct = 1.25 + (t - 10.6);
+    // until the apps come back: the real Tuck-launch recording; after: the real current clean bar
+    const im = ct < 5.1 ? await frame('tuckon', ct) : await frame('clean', 2.6 + (ct - 5.1));
+    const z = inOut(seg(t, 14.0, 15.4));
+    drawStrip(im, lerp(.74, .88, z), lerp(980, 1090, z), 1000, seg(t, 10.5, 10.75));
+  }
+
+  /* 4. Profile callout on the clean bar (16.2 - 21.0) */
+  if (t >= 16.1 && t < 21.1) {
+    const im = await frame('clean', 1.6 + (t - 16.1) * .95);
+    const z1 = inOut(seg(t, 16.2, 17.0)), z2 = inOut(seg(t, 18.4, 19.2)), zb = inOut(seg(t, 20.3, 21.0));
+    let k = lerp(.88, 1.6, z1), fx = lerp(1090, 740, z1);
+    fx = lerp(fx, 1180, z2);
+    k = lerp(k, .88, zb); fx = lerp(fx, 1090, zb);
+    drawStrip(im, k, fx, 1000, 1 - seg(t, 20.8, 21.1));
+    const tx = sx => 540 + (sx - fx) * k;
+    { const o = win(t, 16.9, 18.5, .2); const p = outBack(seg(t, 16.9, 17.25));
+      const el = $('tg1'); el.style.left = (tx(740) - 105) + 'px'; el.style.top = (1000 - 80 * k / 2 - 120) + 'px';
+      show(el, o, (1 - p) * 20, .7 + .3 * p); }
+    { const o = win(t, 19.1, 20.5, .2); const p = outBack(seg(t, 19.1, 19.45));
+      const el = $('tg2'); el.style.left = (tx(1245) - 100) + 'px'; el.style.top = (1000 - 80 * k / 2 - 120) + 'px';
+      show(el, o, (1 - p) * 20, .7 + .3 * p); }
+  } else { show($('tg1'), 0); show($('tg2'), 0); }
+  { const o = win(t, 17.4, 20.8, .3); const [p, d] = rise(t, 17.4); show($('prof'), Math.min(o, p), d); }
+
+  /* 5. Panel: real recording, click arrow, flip switches (21.0 - 29.2) */
+  if (t >= 20.9 && t < 29.7) {
+    const ct = .6 + (t - 21.0) * 1.17;
+    const im = await frame('panel', ct);
+    const p = inOut(seg(t, 21.0, 21.8));
+    const k = lerp(1.3, 1.38, inOut(seg(t, 21.0, 29.5)));
+    drawPanel(im, k, lerp(240, 90, p), seg(t, 20.9, 21.2) * (1 - seg(t, 29.3, 29.6)), seg(ct, 1.3, 1.55));
+  }
+
+  /* 6. Peek: real recording, Ctrl-Opt-Space (29.2 - 33.6) */
+  if (t >= 29.4 && t < 33.8) {
+    const ct = 1.25 + (t - 29.5) * 1.3;
+    // real peek recording while everything shows; the re-hide lands on the current clean layout
+    const im = ct < 4.98 ? await frame('peek', ct) : await frame('peek2', ct + .05);
+    const zp = inOut(seg(t, 32.4, 33.2));
+    drawStrip(im, lerp(.74, .88, zp), lerp(980, 1090, zp), 1000, seg(t, 29.4, 29.65) * (1 - seg(t, 33.4, 33.7)));
+  }
+
+  /* 7. Specs (33.6 - 37.2) */
+  { const out = 1 - seg(t, 36.9, 37.2);
+    const slam = (el, a) => { const p = outBack(seg(t, a, a + .32)); show($(el), seg(t, a, a + .12) * out, 0, 1.35 - .35 * p); };
+    slam('p1', 33.75); slam('p2', 35.05); slam('p3', 36.15); }
+
+  /* 8. Outro (37.2 - end) */
+  { const vis = t > 37.2;
+    { const p = outBack(seg(t, 37.3, 37.9)); show($('oicon'), vis ? seg(t, 37.3, 37.5) : 0, 0, .6 + .4 * p); }
+    { const [p, d] = rise(t, 37.5); show($('o1'), vis ? p : 0, d); }
+    { const [p, d] = rise(t, 38.6); show($('o2'), vis ? p : 0, d); }
+    { const p = outBack(seg(t, 39.1, 39.55)); const breathe = t > 39.9 ? 1 + .025 * Math.sin((t - 39.9) * 4) : 1;
+      show($('o3'), vis ? seg(t, 39.1, 39.25) : 0, 0, (.5 + .5 * p) * breathe); }
+    { const [p, d] = rise(t, 39.9); show($('o4'), vis ? p : 0, d); }
+    { const [p, d] = rise(t, 40.5); show($('o5'), vis ? p : 0, d); } }
+
+  caption(t, [
+    [4.0, 6.9, 'That’s my real menu bar.', 'I barely use most of it.', 1380],
+    [10.7, 14.2, 'Open Tuck. Everything’s gone.', 'real recording, no edits', 1300],
+    [14.4, 16.1, 'Only what I use comes back.', '', 1300],
+    [21.3, 23.4, 'Click the little arrow.', '', 1690],
+    [23.5, 25.3, 'One switch per app.', '', 1690],
+    [25.4, 29.3, 'On, it shows. Off, it’s gone.', '', 1690],
+    [29.7, 32.3, '⌃⌥Space shows everything.', 'for a quick peek', 1300],
+    [32.4, 33.5, 'Again, and it’s tucked away.', '', 1300],
+  ]);
+};
+window.render(0);
+</script>
+</body>
+</html>

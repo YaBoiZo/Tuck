@@ -1,0 +1,363 @@
+{
+ "duration": 43,
+ "bpm": 100,
+ "beat_from": 7.0,
+ "beat_to": 37.2,
+ "intro_chord": [
+  45,
+  52,
+  57
+ ],
+ "progression": [
+  [
+   [
+    48,
+    55,
+    60,
+    64
+   ],
+   2.2
+  ],
+  [
+   [
+    53,
+    57,
+    60,
+    65
+   ],
+   8.5
+  ],
+  [
+   [
+    45,
+    52,
+    57,
+    60,
+    64
+   ],
+   16.2
+  ],
+  [
+   [
+    50,
+    57,
+    62,
+    65
+   ],
+   21.0
+  ],
+  [
+   [
+    48,
+    55,
+    60,
+    64,
+    67
+   ],
+   29.5
+  ],
+  [
+   [
+    53,
+    60,
+    65,
+    69
+   ],
+   37.2
+  ]
+ ],
+ "hold_end": 3.5,
+ "exaggeration": 0.6,
+ "cfg": 0.45,
+ "lines": [
+  [
+   0.0,
+   "Everyone asks me how my menu bar is this clean.",
+   {}
+  ],
+  [
+   2.25,
+   "Honestly? Here's what it really looks like.",
+   {
+    "gap": 0.3
+   }
+  ],
+  [
+   3.9,
+   "Fourteen icons, and I barely use most of them.",
+   {
+    "gap": 0.25
+   }
+  ],
+  [
+   7.1,
+   "So I built an app that hides all of it.",
+   {
+    "gap": 0.4
+   }
+  ],
+  [
+   8.9,
+   "It's called Tuck.",
+   {
+    "gap": 0.2
+   }
+  ],
+  [
+   10.7,
+   "Open it, and boom, it's all gone.",
+   {
+    "gap": 0.4
+   }
+  ],
+  [
+   14.3,
+   "Only what I use comes back.",
+   {
+    "gap": 0.3
+   }
+  ],
+  [
+   16.9,
+   "The gauges and rings are Rev Gauge and AI Usage, and they're on my profile too.",
+   {
+    "gap": 0.4
+   }
+  ],
+  [
+   21.2,
+   "Click the little arrow, and every app gets one switch.",
+   {
+    "gap": 0.4
+   }
+  ],
+  [
+   25.4,
+   "On, it shows. Off, it's gone.",
+   {
+    "gap": 0.25
+   }
+  ],
+  [
+   29.7,
+   "Control, Option, Space shows everything.",
+   {
+    "gap": 0.4
+   }
+  ],
+  [
+   32.4,
+   "Hit it again, and it's tucked away.",
+   {
+    "gap": 0.2
+   }
+  ],
+  [
+   33.75,
+   "New apps stay hidden,",
+   {
+    "gap": 0.4
+   }
+  ],
+  [
+   35.05,
+   "it's native Swift,",
+   {
+    "gap": 0.15
+   }
+  ],
+  [
+   36.15,
+   "and it's free.",
+   {
+    "gap": 0.15
+   }
+  ],
+  [
+   37.5,
+   "Want a clean menu bar?",
+   {
+    "gap": 0.45
+   }
+  ],
+  [
+   38.8,
+   "Comment, tuck, and I'll send you the repo.",
+   {
+    "gap": 0.1
+   }
+  ]
+ ],
+ "hits": [
+  [
+   0.6,
+   "pop",
+   0.7
+  ],
+  [
+   1.15,
+   "pop",
+   0.7
+  ],
+  [
+   2.2,
+   "error",
+   1
+  ],
+  [
+   2.25,
+   "thud",
+   0.9
+  ],
+  [
+   3.8,
+   "pop",
+   0.8
+  ],
+  [
+   4.2,
+   "whoosh",
+   0.6
+  ],
+  [
+   7.05,
+   "whoosh",
+   1
+  ],
+  [
+   8.5,
+   "chime",
+   1
+  ],
+  [
+   8.5,
+   "thud",
+   0.6
+  ],
+  [
+   10.55,
+   "whoosh",
+   0.8
+  ],
+  [
+   11.25,
+   "shimmer",
+   1
+  ],
+  [
+   14.6,
+   "pop",
+   0.8
+  ],
+  [
+   16.2,
+   "whoosh",
+   0.6
+  ],
+  [
+   16.95,
+   "pop",
+   1
+  ],
+  [
+   19.15,
+   "pop",
+   1
+  ],
+  [
+   20.95,
+   "whoosh",
+   0.8
+  ],
+  [
+   21.56,
+   "click",
+   1
+  ],
+  [
+   23.68,
+   "click",
+   1
+  ],
+  [
+   23.72,
+   "pop",
+   0.6
+  ],
+  [
+   25.53,
+   "click",
+   1
+  ],
+  [
+   25.57,
+   "pop",
+   0.6
+  ],
+  [
+   27.47,
+   "click",
+   1
+  ],
+  [
+   29.0,
+   "click",
+   0.9
+  ],
+  [
+   29.45,
+   "whoosh",
+   0.8
+  ],
+  [
+   29.55,
+   "shimmer",
+   0.9
+  ],
+  [
+   32.4,
+   "whoosh",
+   0.7
+  ],
+  [
+   33.75,
+   "thud",
+   1
+  ],
+  [
+   34.1,
+   "whoosh",
+   0.5
+  ],
+  [
+   35.05,
+   "thud",
+   1
+  ],
+  [
+   36.15,
+   "thud",
+   1.15
+  ],
+  [
+   37.2,
+   "whoosh",
+   1
+  ],
+  [
+   37.35,
+   "chime",
+   1
+  ],
+  [
+   39.1,
+   "thud",
+   0.8
+  ],
+  [
+   39.1,
+   "pop",
+   1
+  ]
+ ]
+}
