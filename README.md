@@ -46,3 +46,7 @@ These come from macOS, not Tuck:
 
 - Live Activity, recording and screen-sharing pills can't stay visible while anything is hidden.
 - Hiding is per app, not per icon.
+
+## License
+
+[MIT](LICENSE)
